@@ -178,7 +178,80 @@ function beratBadanIdeal() {
 
 
 
+
+function cekGanjilGenap() {
+    let angka = Number(tanyaN("Masukkan angka: "))
+
+    let hasil = angka % 2 === 0 ? "Genap" : "Ganjil"
+
+    kotak("CEK GANJIL GENAP",
+        `Angka: ${angka}\nHasil: ${hasil}`,
+        '#22d3ee')
+}
+
+function nilaiTerbesarDuaInput() {
+    let a = Number(tanyaN("Masukkan nilai a: "))
+    let b = Number(tanyaN("Masukkan nilai b: "))
+
+    let terbesar = a > b ? a : b
+
+    kotak("NILAI TERBESAR",
+        `Nilai a: ${a}\nNilai b: ${b}\nTerbesar: ${terbesar}`,
+        '#22d3ee')
+}
+
+function cekKelipatan10() {
+    let angka = Number(tanyaN("Masukkan angka: "))
+
+    let hasil = angka % 10 === 0 ? "Kelipatan 10" : "Bukan Kelipatan 10"
+
+    kotak("CEK KELIPATAN 10",
+        `Angka: ${angka}\nHasil: ${hasil}`,
+        '#22d3ee')
+}
+
+function statusZat() {
+    let suhu = Number(tanyaN("Masukkan suhu (derajat Celcius): "))
+
+    let status
+    if (suhu <= 0) {
+        status = "Padat"
+    } else if (suhu >= 100) {
+        status = "Gas"
+    } else {
+        status = "Cair"
+    }
+
+    kotak("STATUS ZAT",
+        `Suhu: ${suhu} °C\nStatus: ${status}`,
+        '#22d3ee')
+}
+
+function predikatNilai() {
+    let nilai = Number(tanyaN("Masukkan nilai (0-100): "))
+
+    let predikat
+    if (nilai < 0 || nilai > 100) {
+        predikat = "out of range"
+    } else if (nilai >= 90) {
+        predikat = "A"
+    } else if (nilai >= 80) {
+        predikat = "B"
+    } else if (nilai >= 75) {
+        predikat = "C"
+    } else if (nilai >= 60) {
+        predikat = "D"
+    } else {
+        predikat = "E"
+    }
+
+    kotak("PREDIKAT NILAI",
+        `Nilai: ${nilai}\nPredikat: ${predikat}`,
+        '#22d3ee')
+}
+
 async function main() {
+
     while (true) {
         console.log(chalk.hex('#22d3ee')('╔' + '═'.repeat(19) + ' PILIH TUGAS ' + '═'.repeat(19) + '╗'))
         console.log(chalk.hex('#22d3ee')('║') + chalk.white('  Gunakan panah ↑↓ lalu tekan Enter'.padEnd(52)) + chalk.hex('#22d3ee')('║'))
@@ -200,6 +273,11 @@ async function main() {
                 { title: '  6.  Konversi Jarak Semut', value: 6 },
                 { title: '  7.  Konversi Panjang Benda', value: 7 },
                 { title: '  8.  Menghitung Berat Badan Ideal', value: 8 },
+                { title: '  9.  Cek Ganjil Genap', value: 9 },
+                { title: ' 10.  Nilai Terbesar Dua Input', value: 10 },
+                { title: ' 11.  Cek Kelipatan 10', value: 11 },
+                { title: ' 12.  Status Zat', value: 12 },
+                { title: ' 13.  Predikat Nilai', value: 13 },
                 { title: chalk.dim('──────────── KELUAR ────────────'), value: 0, disabled: true },
                 { title: '  0.  Keluar', value: 0 }
             ]
@@ -242,6 +320,21 @@ async function main() {
                 break
             case 8:
                 beratBadanIdeal()
+                break
+            case 9:
+                cekGanjilGenap()
+                break
+            case 10:
+                nilaiTerbesarDuaInput()
+                break
+            case 11:
+                cekKelipatan10()
+                break
+            case 12:
+                statusZat()
+                break
+            case 13:
+                predikatNilai()
                 break
             default:
                 console.log(boxen('Pilihan tidak valid', {
